@@ -1,0 +1,16 @@
+{
+  "name": "nda-kit",
+  "version": "0.1.0",
+  "description": "A private wallet for an agent on Solana Privacy Rings: a Node module and an MCP server.",
+  "type": "module",
+  "main": "nda.mjs",
+  "bin": { "nda-mcp": "mcp.mjs" },
+  "engines": { "node": ">=24" },
+  "dependencies": {
+    "@heliuslabs/zolana": "0.8.0-alpha",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@solana/kit": "^8.6.0",
+    "zod": "^4.0.0"
+  },
+  "license": "MIT"
+}
