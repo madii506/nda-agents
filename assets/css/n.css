@@ -651,6 +651,83 @@ body[data-page=docs] .doc{background:rgba(250,250,248,.95);border-radius:18px;pa
 .leaks .ic{transition:transform .4s var(--ease)}
 .hints button.run{background:var(--ink);color:#fff}
 
+
+/* ---------- contents: the whole page, indexed ---------- */
+.toc2{padding:clamp(80px,10vw,130px) 0 clamp(70px,9vw,120px);border-top:1px solid var(--line)}
+.tch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,60px);align-items:end;margin-bottom:clamp(26px,3.4vw,44px)}
+.tch .eb{margin-bottom:0}
+.tch .lead{justify-self:end;max-width:46ch}
+.tcl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,4vw,64px);border-top:1px solid var(--line2)}
+.tcl li{border-bottom:1px solid var(--line2)}
+.tcl a{display:grid;grid-template-columns:44px minmax(0,auto) minmax(0,1fr) 18px;gap:16px;align-items:baseline;padding:17px 2px;text-decoration:none;transition:padding .35s var(--ease),background .3s}
+.tcl a::after{content:"→";font:500 14px/1 JB;color:var(--mut2);transition:transform .35s var(--ease),color .2s}
+.tcl b{font:500 12px/1 JB;color:var(--mut2)}
+.tcl span{font:500 clamp(16px,1.4vw,19px)/1.2 JB;letter-spacing:-.02em;white-space:nowrap}
+.tcl em{font-style:normal;font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcl a:hover{padding-left:10px;background:rgba(255,255,255,.6)}
+.tcl a:hover::after{transform:translateX(4px);color:var(--ink)}
+.tcl a:hover b{color:var(--ink)}
+
+/* ---------- how it works: five moves, a card of what the chain sees ---------- */
+.how{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,5vw,80px);align-items:start}
+.how .stick{position:sticky;top:120px;display:grid;gap:22px}
+.howag{display:flex;flex-direction:column;align-items:center;padding:34px 0 10px;border-radius:var(--r);background:#fff;border:1px solid var(--line2)}
+.howag .ag{--s:140px}
+.howag .agshadow{width:110px}
+.chain{border-radius:var(--r);background:#fff;border:1px solid var(--line2);padding:18px 20px 8px}
+.chain .ch{display:flex;justify-content:space-between;font:500 11.5px/1 JB;letter-spacing:.06em;text-transform:uppercase;color:var(--mut2);padding-bottom:14px}
+.chain .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);font:500 13.5px/1.3 JB;animation:rowin .45s var(--ease) both}
+.chain .row:nth-child(2){animation-delay:.06s}.chain .row:nth-child(3){animation-delay:.12s}
+.chain .row span{color:var(--mut)}
+.chain .row b{display:flex;align-items:center;gap:10px;font-weight:500}
+.tagp.off{background:rgba(14,16,20,.05);color:var(--mut2)}
+@keyframes rowin{from{opacity:0;transform:translateY(6px)}}
+.hsteps{display:grid}
+.hstep{padding:clamp(40px,7vh,70px) 0;border-top:1px solid var(--line2);opacity:.3;transition:opacity .5s var(--ease)}
+.hstep:last-child{border-bottom:1px solid var(--line2)}
+.hstep.on{opacity:1}
+.hstep .hn2{display:block;font:500 13px/1 JB;color:var(--mut2);margin-bottom:16px}
+.hstep h3{font-size:clamp(22px,2.4vw,32px);letter-spacing:-.03em;margin-bottom:14px}
+.hstep p{color:var(--mut);max-width:50ch;font-size:16px}
+.hstep code{display:inline-block;margin-top:16px;font:500 12.5px/1 JB;padding:8px 11px;border-radius:8px;background:var(--ink);color:#fff}
+
+/* ---------- under the hood: the diagram ---------- */
+.hood{border-radius:var(--r);background:#fff;border:1px solid var(--line2);padding:clamp(14px,2.4vw,30px)}
+.hood svg{width:100%;height:auto;display:block}
+.hood .hn{display:none}
+.hood .nd rect{fill:#fff;stroke:rgba(14,16,20,.28);stroke-width:1.5}
+.hood .nd .t{font:500 17px JB;fill:var(--ink)}
+.hood .nd .s{font:500 12.5px JB;fill:var(--mut)}
+.hood .nd.me rect{fill:var(--ink);stroke:var(--ink)}
+.hood .nd.me .t{fill:#fff}.hood .nd.me .s{fill:rgba(255,255,255,.65)}
+.hood .nd.far rect{fill:var(--paper2);stroke-dasharray:5 5}
+.hood .nd.sol rect{stroke:var(--ink);stroke-width:2}
+.hood .wr{fill:none;stroke:rgba(14,16,20,.3);stroke-width:1.5;stroke-dasharray:5 6}
+.hood .wr.en{stroke:rgba(20,145,90,.55)}
+.hood .wl{font:500 12px JB;fill:var(--mut2)}
+.hood .pk{fill:var(--ink)}
+.hood .pk.en{fill:var(--ok)}
+.hoodk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.hoodk>div{border-radius:16px;background:#fff;border:1px solid var(--line2);padding:18px 18px 20px}
+.hoodk b{display:block;font:500 14px/1.2 JB;margin-bottom:8px}
+.hoodk p{font-size:14px;color:var(--mut);line-height:1.5}
+
+/* ---------- who it's for ---------- */
+.uses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.uses>div{border-radius:var(--r);background:#fff;border:1px solid var(--line2);padding:22px 22px 20px;display:flex;flex-direction:column;transition:transform .35s var(--ease)}
+.uses>div:hover{transform:translateY(-4px)}
+.uses .ui .ag{--s:46px;border-radius:13px}
+.uses h3{font-size:18px;margin:18px 0 8px}
+.uses p{font-size:14.5px;color:var(--mut);line-height:1.55;flex:1}
+.uses small{display:block;margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font:500 11.5px/1.3 JB;color:var(--mut2)}
+
+/* ---------- glossary ---------- */
+.terms{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,3vw,44px);border-top:1px solid var(--line2)}
+.terms>div{padding:20px 0 22px;border-bottom:1px solid var(--line2)}
+.terms dt{font:500 15px/1.2 JB;letter-spacing:-.01em;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.terms dt::before{content:"";width:14px;height:8px;border-radius:2px;background:var(--bar);flex:none}
+.terms dd{margin:0;font-size:14.5px;color:var(--mut);line-height:1.55;max-width:42ch}
+
 /* ---------- responsive ---------- */
 @media (max-width:1240px){.nav a.n2{display:none}}
 @media (max-width:1020px){.nav a.n3{display:none}}
@@ -669,6 +746,13 @@ body[data-page=docs] .doc{background:rgba(250,250,248,.95);border-radius:18px;pa
   .doc table{display:block;overflow-x:auto}
   .trow{grid-template-columns:1fr 1fr}.trow .inp{grid-column:1/3}
   .dplan{grid-template-columns:minmax(0,1fr)}
+  .tch,.how{grid-template-columns:minmax(0,1fr)}.tch .lead{justify-self:start}
+  .how .stick{position:relative;top:0;grid-template-columns:auto minmax(0,1fr);align-items:start}
+  .howag{padding:20px 22px 6px}.howag .ag{--s:84px}.howag .agshadow{width:70px}
+  .hstep{opacity:1;padding:34px 0}
+  .hoodk,.uses{grid-template-columns:1fr 1fr}
+  .terms{grid-template-columns:1fr 1fr}
+  .tcl{grid-template-columns:minmax(0,1fr)}
   .dctl{grid-template-columns:1fr 1fr}.dctl .inp{grid-column:1/3}.dctl .btn{grid-column:1/3}
   .insp .split2{grid-template-columns:minmax(0,1fr)}
 }
@@ -700,6 +784,10 @@ body[data-page=docs] .doc{background:rgba(250,250,248,.95);border-radius:18px;pa
   .live b{font-size:28px}
   .close .agrow{gap:8px}.close .agrow .ag{--s:52px}.close .agrow .ag.big{--s:78px}
   .pl{grid-template-columns:26px minmax(0,1fr) auto;gap:10px}.pl i{display:none}
+  .hood .hw{display:none}.hood .hn{display:block;max-width:420px;margin:0 auto}
+  .hoodk,.uses,.terms{grid-template-columns:minmax(0,1fr)}
+  .how .stick{grid-template-columns:minmax(0,1fr)}
+  .tcl a{grid-template-columns:34px minmax(0,1fr) 16px}.tcl em{display:none}
   .dripc{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
