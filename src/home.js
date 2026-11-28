@@ -76,10 +76,24 @@ ringRead().then(r => { const c = $('#hLive'); if (c && r.hour != null) { c.inner
     const end = $('#end'), pin = $('#heroPin'); const onS = () => rail.classList.toggle('on', (!pin || pin.getBoundingClientRect().bottom < innerHeight * 0.4) && (!end || end.getBoundingClientRect().top > innerHeight * 0.5));
     addEventListener('scroll', onS, { passive: true }); onS();
   }
-  const nav = $('.nav'), MAP = { how: '/#how', nda: '/#nda', hood: '/#nda', shell: '/#shell', ops: '/#ops', rules: '/#ops', ring: '/#ring', ask: '/#ring', kit: '/#kit' };
+  const nav = $('.nav'), MAP = { how: '/#how', nda: '/#nda', hood: '/#nda', shell: '/#shell', ops: '/#ops', rules: '/#ops', ring: '/#ring', ask: '/#ring', kit: '/#kit', safe: '/#kit', live: '/#kit' };
   if (nav && nav._set) {
     const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const hr = MAP[e.target.id]; const a = hr && $(`a[href="${hr}"]`, nav); nav._set(a && a.offsetParent ? a : null); } }), { rootMargin: '-45% 0px -54% 0px' });
     $$('main > section').forEach(s => o.observe(s));
+  }
+}
+
+// ---------------------------------------------------------------- the section rail: where you are, out of sixteen; the contents on hover
+{
+  const rail = $('#rail');
+  if (rail) {
+    const links = $$('a', rail), ids = links.map(a => a.getAttribute('href').slice(1)), pin = $('#heroPin'), end = $('#end');
+    let cur = -1;
+    const set = i => { if (i < 0 || i === cur) return; cur = i; links.forEach((a, k) => { a.classList.toggle('on', k === i); a.classList.toggle('past', k < i); if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); };
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(ids.indexOf(e.target.id)); }), { rootMargin: '-48% 0px -50% 0px' });
+    ids.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+    const onS = () => { const top = pin ? pin.getBoundingClientRect().bottom < innerHeight * 0.3 : true, low = end ? end.getBoundingClientRect().top < innerHeight * 0.55 : false; rail.classList.toggle('on', top && !low); };
+    addEventListener('scroll', onS, { passive: true }); addEventListener('resize', onS); onS();
   }
 }
 

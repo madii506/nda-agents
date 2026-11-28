@@ -203,18 +203,6 @@ export function hero(canvas, { reduced = false, intro = false, onIntro = null } 
       for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(cx + sx * S * 0.19, ey, er, er * (1 - blink * 0.9), 0, 0, 7); g.fill(); }
       g.fillRect(cx - S * 0.3, cy + S * 0.14, S * 0.6, S * 0.13);
     };
-    // the wall screen: the agent's face, who's on duty, and the name
-    const WW = 3.6, WH = 1.15, ws = panel(WW, WH, (g, w, h) => {
-      g.fillStyle = '#fbfbfa'; g.fillRect(0, 0, w, h);
-      g.strokeStyle = 'rgba(14,16,20,.08)'; g.lineWidth = 2; for (const x of [w / 3, w * 2 / 3]) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
-      agentIcon(g, w / 2, h / 2, h * 0.5, h * 0.035);
-      g.fillStyle = '#6b7080'; g.font = `500 ${h * 0.065}px JB, ui-monospace, monospace`; g.fillText('agents', w * 0.06, h * 0.22); g.fillText('ring', w * 0.06, h * 0.36);
-      g.fillStyle = INKC; g.fillText('on duty', w * 0.16, h * 0.22); g.fillText('sealed', w * 0.16, h * 0.36);
-      g.textAlign = 'right'; g.font = `500 ${h * 0.08}px JB, ui-monospace, monospace`; g.fillText('nda.', w * 0.94, h * 0.22);
-      g.fillStyle = '#6b7080'; g.font = `500 ${h * 0.058}px JB, ui-monospace, monospace`; g.fillText('non-disclosure agents', w * 0.94, h * 0.33); g.textAlign = 'left';
-    });
-    const wf = new THREE.Mesh(new THREE.BoxGeometry(WW + 0.12, WH + 0.12, 0.06), inkM); wf.position.set(A, 1.62, Z0 + 0.03); grp.add(wf);
-    const wsm = new THREE.Mesh(new THREE.PlaneGeometry(WW, WH), new THREE.MeshBasicMaterial({ map: ws.tex })); wsm.position.set(A, 1.62, Z0 + 0.065); grp.add(wsm);
     // the desk: a white slab with a black line along its front edge, like a console
     const TOP = FLOOR + 0.78, DZ = Z0 + 1.25;
     const desk = new THREE.Mesh(new RoundedBoxGeometry(3.3, 0.09, 1.0, 3, 0.03), plain); desk.position.set(A, TOP - 0.045, DZ); grp.add(desk);
@@ -249,6 +237,52 @@ export function hero(canvas, { reduced = false, intro = false, onIntro = null } 
       const k = typed + '|' + blinkS + '|' + curOn; if (k !== key) { key = k; scr.paint(); }
     };
     grp.userData.mon = new THREE.Vector3(A, MY, MZ + 0.055); grp.userData.deskTop = TOP; grp.userData.monW = MW;
+    // three drawers along the aisle slide out as you come down it; a small agent inside pops up and watches you go by.
+    // each one is a real cell of the cabinet face (same size, same label, same pull), so it is invisible until it moves
+    const peeks = [], DW = 0.3995, DH = 0.3042, DD = 0.62, WT = 0.012;
+    const cellC = document.createElement('canvas'); cellC.width = 316; cellC.height = 236; const cg = cellC.getContext('2d');
+    cg.fillStyle = '#fbfbfa'; cg.fillRect(0, 0, 316, 236); cg.strokeStyle = '#d6d9df'; cg.lineWidth = 4; cg.strokeRect(2, 2, 312, 232);
+    cg.fillStyle = '#eceef1'; cg.fillRect(76, 52, 164, 40); cg.strokeStyle = '#cdd1d8'; cg.lineWidth = 3; cg.strokeRect(76, 52, 164, 40);
+    cg.fillStyle = '#b8bdc6'; cg.fillRect(114, 146, 88, 16);
+    const cellT = new THREE.CanvasTexture(cellC); cellT.colorSpace = THREE.SRGBColorSpace; cellT.anisotropy = MAXA;
+    const frontM = new THREE.MeshStandardMaterial({ map: cellT, roughness: 0.55 }), trayM = new THREE.MeshStandardMaterial({ color: 0xe9ebef, roughness: 0.75 });
+    const holeM = new THREE.MeshBasicMaterial({ color: 0x15171c, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
+    const rowY = j => FLOOR + CH - (73 + 126 * j) / 1280 * CH, cabZ = z => Z0 + CW / 2 + Math.round((z - Z0 - CW / 2) / STEP) * STEP;
+    for (const [side, zz, j, tilt] of [[1, 54, 5, 0.12], [-1, 44, 4, -0.1], [1, 33, 6, 0.08]]) {
+      const z = cabZ(zz), y = rowY(j), dg = new THREE.Group(); grp.add(dg);
+      const fm = [plain, plain, plain, plain, plain, plain]; fm[side < 0 ? 0 : 1] = frontM;
+      const front = new THREE.Mesh(new THREE.BoxGeometry(0.02, DH, DW), fm); dg.add(front);
+      const tray = (w, h, d, x, yy, zq) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), trayM); m.position.set(x, yy, zq); dg.add(m); };
+      tray(DD, WT, DW * 0.94, side * DD / 2, -DH * 0.47 + WT / 2, 0);
+      for (const sz of [-1, 1]) tray(DD, DH * 0.94, WT, side * DD / 2, 0, sz * (DW * 0.47 - WT / 2));
+      tray(WT, DH * 0.94, DW * 0.94, side * (DD - WT / 2), 0, 0);
+      const x0 = A + side * (HALF + 0.004); dg.position.set(x0, y, z); dg.visible = false;
+      const hole = new THREE.Mesh(new THREE.PlaneGeometry(DW, DH), holeM); hole.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; hole.position.set(A + side * (HALF - 0.001), y, z); hole.visible = false; grp.add(hole);
+      // the peeker: a small agent standing in the tray
+      const pk = new THREE.Group(), pb = new THREE.Group(); pb.scale.setScalar(0.17); pk.add(pb);
+      pb.add(new THREE.Mesh(HEAD, SHELL)); const pe = [-1, 1].map(sx => { const e = new THREE.Mesh(EYE, INK); e.position.set(sx * 0.31, 0.2, 0.752); pb.add(e); return e; });
+      const pbar = new THREE.Mesh(BARG, BAR); pbar.position.set(0, -0.25, 0.745); pb.add(pbar);
+      pk.position.set(side * 0.2, 0, 0); dg.add(pk); pk.visible = false;
+      peeks.push({ dg, hole, pk, pb, pe, side, x0, z, tilt, wp: new THREE.Vector3(), d: new THREE.Vector3() });
+    }
+    // timed by how far ahead the camera is, so they always happen in view, whatever the speed of the walk
+    grp.userData.peeks = (it, camPos) => {
+      for (const p of peeks) {
+        const d = camPos.z - p.z;
+        const open = smooth(24, 18.5, d);
+        p.dg.visible = p.hole.visible = open > 0.002;
+        if (!p.dg.visible) continue;
+        p.dg.position.x = p.x0 - p.side * open * 0.42;
+        // peek over the rim first, then pop all the way up to watch you pass
+        const rise = smooth(19.5, 16.5, d) * 0.62 + smooth(14.5, 12, d) * 0.38;
+        p.pk.visible = rise > 0.01; p.pk.position.y = lerp(-0.004, 0.235, rise);
+        if (!p.pk.visible) continue;
+        p.pk.getWorldPosition(p.wp); p.d.subVectors(camPos, p.wp);
+        p.pk.rotation.y = Math.atan2(p.d.x, p.d.z); p.pb.rotation.x = -Math.atan2(p.d.y, Math.hypot(p.d.x, p.d.z)) * 0.6;
+        p.pb.rotation.z = p.tilt * smooth(14.5, 11, d) + Math.sin(it * 3.1 + p.z) * 0.03;
+        const bl = (d < 15.6 && d > 15.1) || (d < 9.4 && d > 8.9) ? 0.14 : 1; p.pe[0].scale.y = p.pe[1].scale.y = bl;
+      }
+    };
     // a tag on one drawer, like an inventory label: what's in it is sealed
     const tc = document.createElement('canvas'); tc.width = 512; tc.height = 96; const tg = tc.getContext('2d');
     const tt = new THREE.CanvasTexture(tc); tt.colorSpace = THREE.SRGBColorSpace;
@@ -325,7 +359,7 @@ export function hero(canvas, { reduced = false, intro = false, onIntro = null } 
     const dt = simDt != null ? simDt : Math.min(0.05, (now - last) / 1000); last = now; t += dt;
     if (dt > 0.034) { if (++slowFrames > 40 && DPR > 1) { DPR = 1; renderer.setPixelRatio(1); renderer.setSize(W, H, false); } } else slowFrames = Math.max(0, slowFrames - 1);
     if (INTRO) { it = t; if (it >= INTRO_CUT) doCut(); if (it >= INTRO_END) INTRO = false; }
-    if (INTRO && !cut) { introCam(it); vault.userData.screen(it); } else { flyT += (fly - flyT) * (reduced ? 1 : 0.12); place(flyT); }
+    if (INTRO && !cut) { introCam(it); vault.userData.screen(it); vault.userData.peeks(it, cam.position); } else { flyT += (fly - flyT) * (reduced ? 1 : 0.12); place(flyT); }
     px += ((pointerOn ? tx : Math.sin(t * 0.35) * 0.35) - px) * 0.06; py += ((pointerOn ? ty : Math.sin(t * 0.27) * 0.15) - py) * 0.06;
     const tb = t - born;
     for (const a of agents) {

@@ -139,18 +139,21 @@ function drift() {
   if (RM) return;
   const cv = document.createElement('canvas'); cv.id = 'bgfx'; cv.setAttribute('aria-hidden', 'true'); document.body.prepend(cv);
   const g = cv.getContext('2d'); if (!g) return;
-  let W = 0, H = 0, dpr = 1, items = [], last = 0, t = 0, raf = 0, mx = -1, my = -1;
+  let W = 0, H = 0, dpr = 1, items = [], last = 0, t = 0, raf = 0, mx = -1, my = -1, colL = 0, colR = 0;
   const rnd = (a, b) => a + Math.random() * (b - a);
   const INK = '14,16,20';
   function make(y) {
     const z = rnd(0.45, 1), face = Math.random() < 0.26;
-    const o = { face, z, x: rnd(-40, W + 40), y: y != null ? y : rnd(-60, H + 60), vy: rnd(5, 13) * z, sway: rnd(0.2, 0.6), ph: rnd(0, 6.28), rot: rnd(-0.18, 0.18), vr: rnd(-0.03, 0.03) };
+    // mostly in the margins, so the reading column stays quiet
+    const gut = colL > 80 && Math.random() < 0.8, x = gut ? (Math.random() < 0.5 ? rnd(-30, colL - 24) : rnd(colR + 24, W + 30)) : rnd(-40, W + 40);
+    const o = { face, z, x, y: y != null ? y : rnd(-60, H + 60), vy: rnd(5, 13) * z, sway: rnd(0.2, 0.6), ph: rnd(0, 6.28), rot: rnd(-0.18, 0.18), vr: rnd(-0.03, 0.03) };
     if (face) { o.s = rnd(26, 40) * z; o.blinkAt = rnd(1, 6); o.blink = -1; }
     else { o.w = rnd(64, 104) * z; o.h = o.w * 1.28; o.lines = Array.from({ length: 4 }, () => ({ w: rnd(0.42, 0.82), r: Math.random() < 0.18 ? 1 : 0 })); o.next = rnd(1.5, 7); }
     return o;
   }
   function resize() {
     dpr = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight;
+    const wr = document.querySelector('.band .wrap, .wrap'); if (wr) { const r = wr.getBoundingClientRect(), cs = getComputedStyle(wr); colL = r.left + parseFloat(cs.paddingLeft); colR = r.right - parseFloat(cs.paddingRight); } else { colL = 0; colR = W; }
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
     const n = Math.round(Math.max(6, Math.min(16, W * H / 110000)));
     while (items.length < n) items.push(make()); items.length = n;
@@ -169,7 +172,7 @@ function drift() {
       const ext = o.face ? o.s : o.h;
       if (o.y < -ext - 40) Object.assign(o, make(H + ext + 20));
       if (o.y > H + ext + 60) Object.assign(o, make(-ext - 20));
-      g.save(); g.translate(x, o.y); g.rotate(o.rot);
+      g.save(); g.globalAlpha = 1 - 0.62 * clamp(Math.min(x - colL, colR - x) / 90); g.translate(x, o.y); g.rotate(o.rot);
       if (o.face) {
         const S = o.s, a = 0.1 + o.z * 0.08;
         g.strokeStyle = `rgba(${INK},${a})`; g.lineWidth = 1.5; g.beginPath(); g.roundRect(-S / 2, -S / 2, S, S, S * 0.27); g.stroke();
