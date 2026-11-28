@@ -15,6 +15,7 @@ const { chromium } = require('playwright');
     if (s.startsWith('+click:')) { await p.click(s.slice(7)).catch(e => errs.push('click ' + s + ': ' + e.message.slice(0, 80))); await p.waitForTimeout(900); continue; }
     if (s.startsWith('+type:')) { const [sel, txt] = s.slice(6).split('='); await p.fill(sel, txt).catch(e => errs.push('type ' + s + ': ' + e.message.slice(0, 80))); await p.waitForTimeout(300); continue; }
     if (s.startsWith('+press:')) { await p.keyboard.press(s.slice(7)); await p.waitForTimeout(900); continue; }
+    if (s.startsWith('+hover:')) { await p.hover(s.slice(7)).catch(e => errs.push('hover ' + s + ': ' + e.message.slice(0, 80))); await p.waitForTimeout(700); continue; }
     if (s.startsWith('+wait:')) { await p.waitForTimeout(+s.slice(6)); continue; }
     if (s.startsWith('+eval:')) { await p.evaluate(s.slice(6)).catch(e => errs.push('eval: ' + e.message.slice(0, 80))); await p.waitForTimeout(250); continue; }
     if (s.startsWith('+draw:')) { const box = await p.locator(s.slice(6)).boundingBox(); if (box) { await p.mouse.move(box.x + box.width * .15, box.y + box.height * .62); await p.mouse.down(); for (let i = 0; i <= 40; i++) { const u = i / 40; await p.mouse.move(box.x + box.width * (.15 + u * .6), box.y + box.height * (.55 - Math.sin(u * 9) * .16 - u * .1)); } await p.mouse.up(); await p.waitForTimeout(500); } continue; }

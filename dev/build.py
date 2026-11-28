@@ -132,7 +132,8 @@ TOC = [('leak', 'the problem', 'your wallet is a public document'), ('how', 'how
        ('hood', 'under the hood', 'one private payment, end to end'), ('shell', 'the shell', 'a real shell, wired to solana'), ('ops', 'opsec', 'why your agent drips money out'),
        ('rules', 'rules', 'caps and lists, checked before any proof'), ('uses', 'who it\'s for', 'traders, teams, creators, agents'), ('sign', 'sign it', 'a card for your signed nda'),
        ('ring', 'the ring, live', 'every ring transaction, as it happens'), ('ask', 'lookup', 'what any wallet gives away'), ('kit', 'the kit', 'an MCP server for the agent you run'),
-       ('terms', 'glossary', 'every word on this page, defined'), ('faq', 'questions', 'the short answers')]
+       ('safe', 'security', 'what it protects, and what it doesn\'t'), ('live', 'what\'s live', 'built, and what comes next'), ('terms', 'glossary', 'every word on this page, defined'), ('faq', 'questions', 'the short answers')]
+RAIL = ''.join(f'<a href="#{i}"><i></i><span><b>{n + 1:02d}</b>{t}</span></a>' for n, (i, t, d) in enumerate(TOC))
 TOCH = ''.join(f'<li><a href="#{i}"><b>{n + 1:02d}</b><span>{t}</span></a></li>' for n, (i, t, d) in enumerate(TOC))
 
 # ------------------------------------------------------------------ home
@@ -155,6 +156,8 @@ HOME = f'''
   <div class="scroll">scroll</div>
 </section>
 </div>
+
+<nav class="rail" id="rail" aria-label="sections">{RAIL}</nav>
 
 <section class="toc2" id="contents">
   <div class="wrap">
@@ -363,9 +366,37 @@ HOME = f'''
   </div>
 </section>
 
+<section class="band" id="safe">
+  <div class="wrap">
+    <div class="head"><div>{eb('13', 'security')}<h2 class="split">what it protects. what it doesn't.</h2></div></div>
+    <div class="safe">
+      <div class="sv rv"><h3><span class="tagp hid">protects</span></h3>
+        <div class="sr"><span>your balance</span><b>sealed in the ring</b></div><div class="sr"><span>every amount you pay</span><b>a proof, not a number</b></div><div class="sr"><span>which coin moves</span><b>sealed</b></div><div class="sr"><span>your history inside</span><b>only its keys read it</b></div><div class="sr"><span>your keys, from nda</span><b>no server holds them</b></div></div>
+      <div class="sv rv d1"><h3><span class="tagp pub">doesn't protect</span></h3>
+        <div class="sr"><span>who pays whom</span><b>wallets stay visible</b></div><div class="sr"><span>money in and out</span><b>public, with the amount</b></div><div class="sr"><span>a leaked agent key</span><b>it can spend everything</b></div><div class="sr"><span>a compromised browser</span><b>use the kit instead</b></div><div class="sr"><span>timing, by hand</span><b>that's what the drip is for</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="live">
+  <div class="wrap">
+    <div class="head"><div>{eb('14', 'what\'s live')}<h2 class="split">built today. next when it's real.</h2></div></div>
+    <div class="road stag">
+      <div class="rc now"><span class="tagp ok">live</span><h3>the console</h3><p>hire, fund, register, shield, pay, withdraw, drip.</p></div>
+      <div class="rc now"><span class="tagp ok">live</span><h3>the kit</h3><p>a node module and an MCP server, seven tools.</p></div>
+      <div class="rc now"><span class="tagp ok">live</span><h3>rules and the drip</h3><p>caps, an allow list, withdrawals in pieces.</p></div>
+      <div class="rc now"><span class="tagp ok">live</span><h3>the ring reader</h3><p>live counts, any transaction, any wallet.</p></div>
+      <div class="rc"><span class="tagp off">next</span><h3>anonymous rings</h3><p>hide who paid whom too, as soon as the ring can.</p></div>
+      <div class="rc"><span class="tagp off">next</span><h3>tokens in the console</h3><p>the SDK takes tokens; the console only does SOL today.</p></div>
+      <div class="rc"><span class="tagp off">next</span><h3>drips without a tab</h3><p>a keeper you run yourself, so the drip keeps going.</p></div>
+      <div class="rc"><span class="tagp off">next</span><h3>a mainnet test log</h3><p>every console move, run end to end, published.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="terms">
   <div class="wrap">
-    <div class="head"><div>{eb('13', 'glossary')}<h2 class="split">every word on this page, defined.</h2></div></div>
+    <div class="head"><div>{eb('15', 'glossary')}<h2 class="split">every word on this page, defined.</h2></div></div>
     <dl class="terms stag">
       <div><dt>privacy ring</dt><dd>a shielded pool on solana. balances are encrypted notes.</dd></div>
       <div><dt>your agent</dt><dd>a key made for it. it signs for itself.</dd></div>
@@ -385,7 +416,7 @@ HOME = f'''
 
 <section class="band b-mist" id="faq">
   <div class="wrap">
-    <div class="faq"><div>{eb('14', 'questions')}<h2 class="split">the short answers.</h2></div>
+    <div class="faq"><div>{eb('16', 'questions')}<h2 class="split">the short answers.</h2></div>
       <div class="qa">
         <details><summary>what is nda?</summary><div class="ans"><p>non-disclosure agents. you hire an agent, which is a key made for it, and nda turns that key into a private address on solana privacy rings. the agent holds your private balance, pays for you and takes money out when you say, signing everything itself.</p></div></details>
         <details><summary>what does it hide, exactly?</summary><div class="ans"><p>inside the ring: the balance, which coin moves and how much each payment is. only the agent's keys, or a viewing key you share, turn those back into numbers.</p></div></details>
