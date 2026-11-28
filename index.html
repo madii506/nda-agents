@@ -9,17 +9,17 @@
 <meta property="og:image" content="https://nda-agents.vercel.app/assets/img/og.jpg"><meta property="og:url" content="https://nda-agents.vercel.app/">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://nda-agents.vercel.app/assets/img/og.jpg">
 <link rel="preload" href="/assets/fonts/mono-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/n.css?v=1">
-<script src="/assets/js/pre.js?v=1"></script>
+<link rel="stylesheet" href="/assets/css/n.css?v=3">
+<script src="/assets/js/pre.js?v=3"></script>
 </head>
 <body data-page="home">
 <div class="prog"></div>
 <header class="top">
   <a class="mark" href="/" aria-label="nda home"><span class="ag"></span>nda</a>
-  <nav class="nav"><a href="/#nda">the agreement</a><a href="/#shell">shell</a><a href="/#ops" class="n3">opsec</a><a href="/#ring">live ring</a><a href="/#kit" class="n2">kit</a><a href="/docs">docs</a></nav>
+  <nav class="nav"><a href="/#how">how it works</a><a href="/#nda">the agreement</a><a href="/#shell" class="n3">shell</a><a href="/#ops" class="n3">opsec</a><a href="/#ring">live ring</a><a href="/#kit" class="n2">kit</a><a href="/docs">docs</a></nav>
   <div class="right"><a class="xbtn hide" id="xbtn" href="#" target="_blank" rel="noopener" aria-label="nda on X"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.9 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a><a class="cbtn" href="/console">hire your agent <span class="ar">→</span></a><button class="wbtn" id="wbtn" type="button"><span class="d"></span><span class="t">connect</span></button><button class="menu" type="button" aria-label="menu">≡</button></div>
 </header>
-<div class="sheet"><button class="x" type="button" aria-label="close">✕</button><a href="/">home</a><a href="/#nda">the agreement</a><a href="/#shell">the shell</a><a href="/#ops">opsec</a><a href="/#rules">rules</a><a href="/#sign">sign it</a><a href="/#ring">live ring</a><a href="/#ask">lookup</a><a href="/#kit">the kit</a><a href="/#faq">faq</a><a href="/docs">docs</a><a href="/console">hire your agent</a></div>
+<div class="sheet"><button class="x" type="button" aria-label="close">✕</button><a href="/">home</a><a href="/#contents">contents</a><a href="/#how">how it works</a><a href="/#nda">the agreement</a><a href="/#hood">under the hood</a><a href="/#shell">the shell</a><a href="/#ops">opsec</a><a href="/#rules">rules</a><a href="/#sign">sign it</a><a href="/#ring">live ring</a><a href="/#ask">lookup</a><a href="/#kit">the kit</a><a href="/#terms">glossary</a><a href="/#faq">faq</a><a href="/docs">docs</a><a href="/console">hire your agent</a></div>
 
 <main>
 <div class="hero-pin" id="heroPin">
@@ -36,54 +36,90 @@
 </section>
 </div>
 
+<section class="toc2" id="contents">
+  <div class="wrap">
+    <div class="tch"><div class="eb"><span class="num">nda</span><span class="ebt">contents</span></div></div>
+    <ol class="tcl stag"><li><a href="#leak"><b>01</b><span>the problem</span></a></li><li><a href="#how"><b>02</b><span>how it works</span></a></li><li><a href="#nda"><b>03</b><span>the agreement</span></a></li><li><a href="#hood"><b>04</b><span>under the hood</span></a></li><li><a href="#shell"><b>05</b><span>the shell</span></a></li><li><a href="#ops"><b>06</b><span>opsec</span></a></li><li><a href="#rules"><b>07</b><span>rules</span></a></li><li><a href="#uses"><b>08</b><span>who it's for</span></a></li><li><a href="#sign"><b>09</b><span>sign it</span></a></li><li><a href="#ring"><b>10</b><span>the ring, live</span></a></li><li><a href="#ask"><b>11</b><span>lookup</span></a></li><li><a href="#kit"><b>12</b><span>the kit</span></a></li><li><a href="#terms"><b>13</b><span>glossary</span></a></li><li><a href="#faq"><b>14</b><span>questions</span></a></li></ol>
+  </div>
+</section>
+
 <section class="band b-paper" id="leak">
   <div class="wrap">
-    <div class="head"><div><div class="eb"><span class="num">01</span><span class="ebt">the problem</span></div><h2 class="split">your wallet is a public document.</h2></div>
-      <p class="lead rv d1">every payment on solana is printed for anyone, forever. here is one, printed twice.</p></div>
+    <div class="head"><div><div class="eb"><span class="num">01</span><span class="ebt">the problem</span></div><h2 class="split">your wallet is a public document.</h2></div></div>
     <div class="prob" id="prob">
       <div class="sheet2 pub rv"><div class="t"><span>what solana prints</span><b>public record</b></div>
         <div class="ln"><span>from</span><b>your wallet</b></div><div class="ln"><span>to</span><b>who you paid</b></div><div class="ln"><span>coin</span><b>which coin</b></div><div class="ln"><span>amount</span><b>the exact amount</b></div><div class="ln"><span>your balance after</span><b>all of it</b></div><div class="ln"><span>your history</span><b>every payment, forever</b></div>
-        <div class="scan"></div><div class="stamp">PUBLIC</div><p class="foot">anyone can read it: copy-traders, the people you pay, anyone who knows your address.</p></div>
+        <div class="scan"></div><div class="stamp">PUBLIC</div></div>
       <div class="sheet2 sealed rv d1"><div class="t"><span>what your agent prints</span><b>under nda</b></div>
         <div class="ln"><span>from</span><b>your agent's wallet</b></div><div class="ln"><span>to</span><b>who it paid</b></div><div class="ln"><span>coin</span><b class="x">which coin</b></div><div class="ln"><span>amount</span><b class="x">the exact amount</b></div><div class="ln"><span>its balance after</span><b class="x">all of it</b></div><div class="ln"><span>its history inside</span><b class="x">every payment</b></div>
-        <div class="stamp">NDA</div><p class="foot">two wallets still show. everything else is covered by the agreement.</p></div>
+        <div class="stamp">NDA</div></div>
     </div>
     <div class="leaks stag">
-      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14.5h2"/></svg></span><b>your balance</b><p>what you're worth on chain, readable by everyone you deal with.</p></div>
-      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h13M13 7l5 5-5 5"/></svg></span><b>every amount</b><p>what you paid, to whom, and when. a price list anyone can copy.</p></div>
-      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 7.5v9M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/></svg></span><b>what you hold</b><p>every coin in your wallet, so your strategy is public the minute you move.</p></div>
-      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><b>your habits</b><p>when you buy, how much, how often. enough to know you better than you'd like.</p></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14.5h2"/></svg></span><b>your balance</b></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h13M13 7l5 5-5 5"/></svg></span><b>every amount</b></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 7.5v9M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/></svg></span><b>what you hold</b></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><b>your habits</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="head"><div><div class="eb"><span class="num">02</span><span class="ebt">how it works</span></div><h2 class="split">five moves. the chain sees less with each one.</h2></div></div>
+    <div class="how">
+      <div class="stick">
+        <div class="howag"><div class="float"><div class="ag" id="howAg"></div></div><div class="agshadow"></div></div>
+        <div class="chain" id="chainCard"><div class="ch"><span>what the chain sees</span><span id="chainT">move 1</span></div><div id="chainRows"></div></div>
+      </div>
+      <div class="hsteps" id="hsteps">
+        <div class="hstep" data-mood="hi" data-rows='[["anything on chain","nothing yet","off"]]'><span class="hn2">01</span><h3>hire it.</h3><p>a key made for it, in your browser. no sign-up.</p><code>new agent</code></div>
+        <div class="hstep" data-mood="ok" data-rows='[["its wallet","visible","pub"],["its private address","published","pub"],["a balance","none shown","hid"]]'><span class="hn2">02</span><h3>fund it, register it.</h3><p>a little SOL for fees, then one public transaction.</p><code>nda_register</code></div>
+        <div class="hstep" data-mood="think" data-rows='[["its wallet","visible","pub"],["the amount going in","visible","pub"],["its balance after","sealed","hid"]]'><span class="hn2">03</span><h3>shield.</h3><p>SOL goes into the ring. after that, it's ciphertext.</p><code>nda_shield</code></div>
+        <div class="hstep" data-mood="ok" data-rows='[["both wallets","visible","pub"],["which coin","sealed","hid"],["how much","sealed","hid"]]'><span class="hn2">04</span><h3>pay privately.</h3><p>a proof instead of an amount. the chain sees two wallets.</p><code>nda_pay</code></div>
+        <div class="hstep" data-mood="hi" data-rows='[["where it goes","visible","pub"],["each piece","visible","pub"],["what stays inside","sealed","hid"]]'><span class="hn2">05</span><h3>take it out, in pieces.</h3><p>random pieces at random times, so nothing lines up.</p><code>nda_withdraw</code></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="band b-mist" id="nda">
   <div class="wrap">
-    <div class="head"><div><div class="eb"><span class="num">02</span><span class="ebt">the agreement</span></div><h2 class="split">your agent signs an nda before it touches a lamport.</h2></div>
-      <p class="lead rv d1">the terms your agent works under. the code holds it to every one.</p></div>
+    <div class="head"><div><div class="eb"><span class="num">03</span><span class="ebt">the agreement</span></div><h2 class="split">your agent signs an nda before it touches a lamport.</h2></div></div>
     <div class="nda">
-      <div class="side"><div class="float"><div class="ag" id="ndaAg"></div></div><div class="agshadow"></div><p>party of the second part: your agent. a key made for it, kept in your browser tab or on your machine.</p></div>
+      <div class="side"><div class="float"><div class="ag" id="ndaAg"></div></div><div class="agshadow"></div></div>
       <article class="paper rv" id="paper">
         <div class="doct"><h3>non-disclosure agreement</h3><span>you × your agent</span></div>
-        <div class="clause redact"><span class="n">§1</span><div><h4>the parties</h4><p><b>you</b>, the owner, and <b>your agent</b>, a key that signs for itself. nobody else is a party to this: not nda, not helius, not the chain.</p></div></div>
-        <div class="clause redact"><span class="n">§2</span><div><h4>confidential information <span class="tagp hid">sealed</span></h4><p>inside the ring, these are encrypted notes. only your agent's keys turn them back into numbers.</p>
+        <div class="clause redact"><span class="n">§1</span><div><h4>the parties</h4><p><b>you</b> and <b>your agent</b>. nobody else: not nda, not helius, not the chain.</p></div></div>
+        <div class="clause redact"><span class="n">§2</span><div><h4>confidential information <span class="tagp hid">sealed</span></h4><p>only your agent's keys can read these.</p>
           <ul><li><em>your private balance</em><span class="kk">the number</span></li><li><em>which coin it moves</em><span class="kk">the coin</span></li><li><em>how much it pays</em><span class="kk">the amount</span></li><li><em>what it holds inside</em><span class="kk">everything</span></li><li><em>its history inside the ring</em><span class="kk">every payment</span></li></ul></div></div>
-        <div class="clause"><span class="n">§3</span><div><h4>not covered <span class="tagp pub">public</span></h4><p>the default ring hides <b>what</b> and <b>how much</b>. it doesn't hide <b>who</b>. these stay on the public record:</p>
+        <div class="clause"><span class="n">§3</span><div><h4>not covered <span class="tagp pub">public</span></h4><p>the ring hides <b>what</b> and <b>how much</b>, not <b>who</b>.</p>
           <ul><li><em>your agent's wallet</em><span class="tagp pub">visible</span></li><li><em>the wallets it pays</em><span class="tagp pub">visible</span></li><li><em>money going into the ring, and how much</em><span class="tagp pub">visible</span></li><li><em>money coming out, and how much</em><span class="tagp pub">visible</span></li><li><em>that a payment happened</em><span class="tagp pub">visible</span></li></ul></div></div>
-        <div class="clause"><span class="n">§4</span><div><h4>the agent's duties</h4><p>it signs its own transactions. it checks <b>your rules</b> before a proof is made, and refuses anything over your caps or off your list. when you take money out, it can <b>drip it out</b> in random pieces at random times, so what went in doesn't line up with what comes out.</p></div></div>
-        <div class="clause"><span class="n">§5</span><div><h4>disclosure</h4><p>your agent discloses to its own keys, and to anyone you hand a viewing key. it discloses nothing to nda: there are no accounts, no emails and no server that holds a key. export its key whenever you like. it's yours.</p></div></div>
-        <div class="clause"><span class="n">§6</span><div><h4>term</h4><p>this agreement runs until you forget the agent. privacy rings are in beta, so start small. anonymous rings, which also hide who paid whom, aren't live yet. when they are, §3 gets shorter.</p></div></div>
-        <div class="sigs2 rv" id="sigs2"><div><div class="sl"><svg viewBox="0 0 220 64" aria-hidden="true"><path style="--len:520" d="M6 44 C 14 18, 30 8, 28 30 C 26 50, 38 54, 48 34 C 56 18, 64 16, 66 34 C 68 50, 80 50, 88 30 C 94 16, 104 14, 104 32 C 104 46, 116 48, 126 30 C 134 18, 146 20, 150 34 C 154 46, 170 46, 182 28 C 190 18, 202 20, 214 26"/></svg></div><small>your agent · signed in code</small></div><div><a class="sl" href="#sign"><span>sign here →</span></a><small>you · sign it below, if you like</small></div></div>
+        <div class="clause"><span class="n">§4</span><div><h4>the agent's duties</h4><p>it signs for itself, checks <b>your rules</b> before every proof, and <b>drips</b> withdrawals out in random pieces.</p></div></div>
+        <div class="clause"><span class="n">§5</span><div><h4>disclosure</h4><p>only to its own keys, and to whoever you give a viewing key. nothing to nda: no accounts, no servers with keys.</p></div></div>
+        <div class="clause"><span class="n">§6</span><div><h4>term</h4><p>until you forget the agent. privacy rings are in beta: start small.</p></div></div>
+        <div class="sigs2 rv" id="sigs2"><div><div class="sl"><svg viewBox="0 0 220 64" aria-hidden="true"><path style="--len:520" d="M6 44 C 14 18, 30 8, 28 30 C 26 50, 38 54, 48 34 C 56 18, 64 16, 66 34 C 68 50, 80 50, 88 30 C 94 16, 104 14, 104 32 C 104 46, 116 48, 126 30 C 134 18, 146 20, 150 34 C 154 46, 170 46, 182 28 C 190 18, 202 20, 214 26"/></svg></div><small>your agent</small></div><div><a class="sl" href="#sign"><span>sign here →</span></a><small>you</small></div></div>
         <div class="stampx" aria-hidden="true">EXECUTED</div>
       </article>
     </div>
   </div>
 </section>
 
+<section class="band" id="hood">
+  <div class="wrap">
+    <div class="head"><div><div class="eb"><span class="num">04</span><span class="ebt">under the hood</span></div><h2 class="split">what happens when your agent pays.</h2></div></div>
+    <div class="hood rv"><svg class="hw" viewBox="0 0 1200 470" role="img" aria-label="a private payment, end to end"><path d="M250 235 H330" class="wr "/><text x="262" y="220" class="wl">intent</text><circle r="4.5" class="pk "><animateMotion dur="1.6s" begin="0s" repeatCount="indefinite" path="M250 235 H330"/></circle><path d="M560 235 H640" class="wr "/><text x="566" y="220" class="wl">approved</text><circle r="4.5" class="pk "><animateMotion dur="1.6s" begin="0.5s" repeatCount="indefinite" path="M560 235 H640"/></circle><path d="M870 215 C 930 215, 930 95, 990 95" class="wr en"/><text x="900" y="140" class="wl"></text><circle r="4.5" class="pk en"><animateMotion dur="2.2s" begin="0.9s" repeatCount="indefinite" path="M870 215 C 930 215, 930 95, 990 95"/></circle><path d="M990 135 C 900 135, 900 235, 870 235" class="wr "/><text x="892" y="205" class="wl">a proof</text><circle r="4.5" class="pk "><animateMotion dur="2.2s" begin="1.6s" repeatCount="indefinite" path="M990 135 C 900 135, 900 235, 870 235"/></circle><path d="M755 290 V360" class="wr "/><text x="770" y="334" class="wl">one signed transaction</text><circle r="4.5" class="pk "><animateMotion dur="1.8s" begin="2.1s" repeatCount="indefinite" path="M755 290 V360"/></circle><path d="M990 380 C 930 380, 930 260, 870 255" class="wr en"/><text x="940" y="300" class="wl">encrypted notes</text><circle r="4.5" class="pk en"><animateMotion dur="2.4s" begin="0.3s" repeatCount="indefinite" path="M990 380 C 930 380, 930 260, 870 255"/></circle><g class="nd me"><rect x="20" y="195" width="230" height="80" rx="14"/><text x="40" y="231" class="t">your agent</text><text x="40" y="255" class="s">its key stays with you</text></g><g class="nd "><rect x="330" y="195" width="230" height="80" rx="14"/><text x="350" y="231" class="t">nda · rules</text><text x="350" y="255" class="s">caps, daily, allow list</text></g><g class="nd "><rect x="640" y="195" width="230" height="95" rx="14"/><text x="660" y="231" class="t">privacy rings SDK</text><text x="660" y="255" class="s">builds, signs, decrypts</text></g><g class="nd far"><rect x="990" y="55" width="190" height="95" rx="14"/><text x="1010" y="91" class="t">prover</text><text x="1010" y="115" class="s">sees inputs encrypted</text></g><g class="nd far"><rect x="990" y="330" width="190" height="95" rx="14"/><text x="1010" y="366" class="t">indexer</text><text x="1010" y="390" class="s">encrypted state</text></g><g class="nd sol"><rect x="620" y="360" width="270" height="80" rx="14"/><text x="640" y="396" class="t">solana · the ring</text><text x="640" y="420" class="s">checks the proof</text></g></svg><svg class="hn" viewBox="0 0 400 860" role="img" aria-label="a private payment, end to end"><path d="M200 110 V170" class="wr "/><text x="214" y="146" class="wl">intent</text><circle r="4.5" class="pk "><animateMotion dur="1.4s" begin="0s" repeatCount="indefinite" path="M200 110 V170"/></circle><path d="M200 260 V320" class="wr "/><text x="214" y="296" class="wl">approved</text><circle r="4.5" class="pk "><animateMotion dur="1.4s" begin="0.4s" repeatCount="indefinite" path="M200 260 V320"/></circle><path d="M120 410 V480" class="wr en"/><text x="26" y="452" class="wl">inputs, encrypted</text><circle r="4.5" class="pk en"><animateMotion dur="1.8s" begin="0.8s" repeatCount="indefinite" path="M120 410 V480"/></circle><path d="M280 480 V410" class="wr "/><text x="290" y="452" class="wl">a proof</text><circle r="4.5" class="pk "><animateMotion dur="1.8s" begin="1.3s" repeatCount="indefinite" path="M280 480 V410"/></circle><path d="M200 600 V660" class="wr "/><text x="214" y="636" class="wl">one signed transaction</text><circle r="4.5" class="pk "><animateMotion dur="1.5s" begin="1.8s" repeatCount="indefinite" path="M200 600 V660"/></circle><g class="nd me"><rect x="60" y="30" width="280" height="80" rx="14"/><text x="80" y="66" class="t">your agent</text><text x="80" y="90" class="s">its key stays with you</text></g><g class="nd "><rect x="60" y="170" width="280" height="90" rx="14"/><text x="80" y="206" class="t">nda · rules</text><text x="80" y="230" class="s">caps, daily, allow list</text></g><g class="nd "><rect x="60" y="320" width="280" height="90" rx="14"/><text x="80" y="356" class="t">privacy rings SDK</text><text x="80" y="380" class="s">builds, signs, decrypts</text></g><g class="nd far"><rect x="30" y="480" width="160" height="120" rx="14"/><text x="50" y="516" class="t">prover</text><text x="50" y="540" class="s">attested</text></g><g class="nd far"><rect x="210" y="480" width="160" height="120" rx="14"/><text x="230" y="516" class="t">indexer</text><text x="230" y="540" class="s">encrypted</text></g><g class="nd sol"><rect x="60" y="660" width="280" height="90" rx="14"/><text x="80" y="696" class="t">solana · the ring</text><text x="80" y="720" class="s">checks the proof</text></g></svg></div>
+    <div class="hoodk stag">
+      <div><b>1 · the intent</b><p>rules are checked first.</p></div>
+      <div><b>2 · the proof</b><p>encrypted inputs, an attested prover.</p></div>
+      <div><b>3 · one transaction</b><p>signed by your agent. no amount in it.</p></div>
+      <div><b>4 · the read</b><p>only its keys turn notes into numbers.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="band b-paper" id="shell">
   <div class="wrap">
-    <div class="head"><div><div class="eb"><span class="num">03</span><span class="ebt">the shell</span></div><h2 class="split redact">ask your agent anything. except <span class="kk">the numbers</span>.</h2></div>
-      <p class="lead rv d1">a real shell, wired to solana. type <b>help</b>.</p></div>
+    <div class="head"><div><div class="eb"><span class="num">05</span><span class="ebt">the shell</span></div><h2 class="split redact">ask your agent anything. except <span class="kk">the numbers</span>.</h2></div></div>
     <div class="shellw">
       <div class="rv"><div class="term" id="term"><div class="bar"><i></i><i></i><i></i><span>nda ~ shell</span></div><div class="out" id="tOut" aria-live="polite"></div><form id="tForm" autocomplete="off"><label for="tIn">nda ~ $</label><input id="tIn" spellcheck="false" autocapitalize="off" enterkeyhint="send" aria-label="type a command"></form></div>
         <div class="hints" id="tHints"><button type="button" data-cmd="help">help</button><button type="button" data-cmd="ring">ring</button><button type="button" data-cmd="private">private</button><button type="button" data-cmd="public">public</button><button type="button" data-cmd="slot">slot</button><button type="button" data-cmd="clauses">clauses</button><button type="button" data-cmd="check 0.08">check 0.08</button><button type="button" data-cmd="lookup ">lookup &lt;wallet&gt;</button></div></div>
@@ -97,14 +133,13 @@
 
 <section class="band b-cloud" id="ops">
   <div class="wrap">
-    <div class="head"><div><div class="eb"><span class="num">04</span><span class="ebt">opsec</span></div><h2 class="split">the edges are public. your agent blurs them.</h2></div>
-      <p class="lead rv d1">what goes into the ring and what comes out are public. one in, the same out, and anyone can link them. your agent breaks the line.</p></div>
+    <div class="head"><div><div class="eb"><span class="num">06</span><span class="ebt">opsec</span></div><h2 class="split">the edges are public. your agent blurs them.</h2></div></div>
     <div class="ops">
       <div class="opc rv" id="opA"><h3>by hand <span class="tagp pub">linkable</span></h3><svg viewBox="0 0 560 210" role="img" aria-label="one deposit and one equal withdrawal, linked"><line class="axis" x1="20" y1="105" x2="540" y2="105"/><text class="lab" x="20" y="196">in</text><text class="lab" x="520" y="196" text-anchor="end">out</text><rect class="inb" x="70" y="35" width="30" height="70" rx="3" style="transition-delay:.1s"/><rect class="outb" x="400" y="105" width="30" height="70" rx="3" style="transition-delay:.5s"/><path class="lk" d="M85 35 C 85 -10, 415 -10, 415 175" style="transition-delay:1s"/><text class="lab" x="85" y="26" text-anchor="middle">all of it</text><text class="lab" x="415" y="192" text-anchor="middle">all of it</text></svg><div class="verdict2 bad">in and out match. anyone can link them.</div></div>
       <div class="opc rv d1" id="opB"><h3>your agent <span class="tagp ok">blurred</span></h3><svg viewBox="0 0 560 210" id="opSvg" role="img" aria-label="one deposit, then random pieces out at random times"><line class="axis" x1="20" y1="105" x2="540" y2="105"/><text class="lab" x="20" y="196">in</text><text class="lab" x="520" y="196" text-anchor="end">out, in pieces</text><rect class="inb" x="70" y="35" width="30" height="70" rx="3" style="transition-delay:.1s"/><text class="lab" x="85" y="26" text-anchor="middle">all of it</text><g id="opOut"><rect class="outb fl" x="150" y="105" width="22" height="13" rx="3" style="transition-delay:0.45s;animation-delay:1.63s"/><path class="lk fail" d="M85 35 C 85 0, 161 0, 161 118" style="transition-delay:1.20s"/><rect class="outb fl" x="238" y="105" width="22" height="21" rx="3" style="transition-delay:0.57s;animation-delay:2.64s"/><path class="lk fail" d="M85 35 C 85 0, 249 0, 249 126" style="transition-delay:1.30s"/><rect class="outb fl" x="312" y="105" width="22" height="9" rx="3" style="transition-delay:0.69s;animation-delay:3.50s"/><path class="lk fail" d="M85 35 C 85 0, 323 0, 323 114" style="transition-delay:1.40s"/><rect class="outb fl" x="396" y="105" width="22" height="17" rx="3" style="transition-delay:0.81s;animation-delay:4.47s"/><path class="lk fail" d="M85 35 C 85 0, 407 0, 407 122" style="transition-delay:1.50s"/><rect class="outb fl" x="478" y="105" width="22" height="10" rx="3" style="transition-delay:0.93s;animation-delay:5.41s"/><path class="lk fail" d="M85 35 C 85 0, 489 0, 489 115" style="transition-delay:1.60s"/></g><line class="cur" x1="20" y1="12" x2="20" y2="186"/></svg><div class="verdict2 good" id="opV">no single exit matches the entry.</div></div>
     </div>
     <div class="dplan rv" id="drip">
-      <div class="dl"><h3>plan a drip</h3><p>the planner your agent runs in the console.</p></div>
+      <div class="dl"><h3>plan a drip</h3></div>
       <div class="dr">
         <div class="dctl"><label class="inp"><input id="dAmt" inputmode="decimal" placeholder="amount" aria-label="amount in SOL"><em>SOL</em></label>
           <label class="rg"><span>pieces <b id="dNv">5</b></span><input type="range" id="dN" min="2" max="12" value="5"></label>
@@ -120,8 +155,7 @@
 
 <section class="band b-paper" id="rules">
   <div class="wrap">
-    <div class="head"><div><div class="eb"><span class="num">05</span><span class="ebt">rules</span></div><h2 class="split">a key can spend everything. a rule says no first.</h2></div>
-      <p class="lead rv d1">every payment is checked against your rules before a proof is made. break one and nothing gets signed.</p></div>
+    <div class="head"><div><div class="eb"><span class="num">07</span><span class="ebt">rules</span></div><h2 class="split">a key can spend everything. a rule says no first.</h2></div></div>
     <div class="rules">
       <div class="panel rv"><h3>your agent's rules</h3>
         <div class="field"><label for="rMax">most per payment</label><div class="inp"><input id="rMax" inputmode="decimal" value="0.05"><em>SOL</em></div></div>
@@ -142,10 +176,21 @@
   </div>
 </section>
 
+<section class="band" id="uses">
+  <div class="wrap">
+    <div class="head"><div><div class="eb"><span class="num">08</span><span class="ebt">who it's for</span></div><h2 class="split">anyone whose numbers are their business.</h2></div></div>
+    <div class="uses stag">
+      <div><span class="ui"><div class="ag"></div></span><h3>traders</h3><p>move size without showing it.</p></div>
+      <div><span class="ui"><div class="ag"></div></span><h3>teams and DAOs</h3><p>payroll that isn't public.</p></div>
+      <div><span class="ui"><div class="ag"></div></span><h3>creators</h3><p>income nobody can tally.</p></div>
+      <div><span class="ui"><div class="ag"></div></span><h3>AI agents</h3><p>a budget other agents can't read.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="band b-mist" id="sign">
   <div class="wrap">
-    <div class="head"><div><div class="eb"><span class="num">06</span><span class="ebt">sign it</span></div><h2 class="split">sign the nda. post the receipt.</h2></div>
-      <p class="lead rv d1">draw it, name it, post it. nothing you draw leaves this page unless you do.</p></div>
+    <div class="head"><div><div class="eb"><span class="num">09</span><span class="ebt">sign it</span></div><h2 class="split">sign the nda. post the receipt.</h2></div></div>
     <div class="sign">
       <div class="pad rv"><canvas id="sgPad" width="1000" height="400" aria-label="draw your signature here"></canvas><span class="ph" id="sgPh">sign here</span>
         <div class="row"><label class="inp"><input id="sgName" maxlength="22" placeholder="your name or handle" spellcheck="false" aria-label="your name or handle"></label><button class="btn btn-o btn-s" id="sgClear" type="button">clear</button></div>
@@ -157,8 +202,7 @@
 
 <section class="band b-paper" id="ring">
   <div class="wrap">
-    <div class="head"><div><div class="eb"><span class="num">07</span><span class="ebt">the ring, live</span></div><h2 class="split">read straight from solana.</h2></div>
-      <p class="lead rv d1">every transaction that touches the privacy rings program, as it happens. nothing here decrypts anything.</p></div>
+    <div class="head"><div><div class="eb"><span class="num">10</span><span class="ebt">the ring, live</span></div><h2 class="split">read straight from solana.</h2></div></div>
     <div class="live stag"><div><small>last hour</small><b id="lH">—</b><em>ring transactions</em></div><div><small>last 24 hours</small><b id="lD">—</b><em id="lDs">ring transactions</em></div><div><small>busiest hour today</small><b id="dsB">—</b><em id="dsBw">ring transactions</em></div><div><small>an average hour</small><b id="dsA">—</b><em id="dsR">ring transactions</em></div></div>
     <div class="ringviz">
       <div class="clock rv"><canvas id="clk" width="640" height="640" aria-label="every ring transaction in the last hour, by minute"></canvas><div class="clk-c"><b id="clkN">—</b><span>in the last hour</span></div></div>
@@ -172,8 +216,7 @@
 
 <section class="band b-cloud" id="ask">
   <div class="wrap">
-    <div class="head"><div><div class="eb"><span class="num">08</span><span class="ebt">lookup</span></div><h2 class="split">paste a wallet. see what it gives away.</h2></div>
-      <p class="lead rv d1">the public side of any wallet, read live. the private side gets the only answer an nda allows.</p></div>
+    <div class="head"><div><div class="eb"><span class="num">11</span><span class="ebt">lookup</span></div><h2 class="split">paste a wallet. see what it gives away.</h2></div></div>
     <div class="ask rv"><label class="inp"><input id="aIn" placeholder="a solana wallet address" autocomplete="off" spellcheck="false" aria-label="a solana wallet address"></label><button class="btn btn-k" id="aGo" type="button">look it up</button></div>
     <div class="askmsg" id="aMsg"></div>
     <div id="aOut"></div>
@@ -182,28 +225,47 @@
 
 <section class="band b-paper" id="kit">
   <div class="wrap">
-    <div class="head"><div><div class="eb"><span class="num">09</span><span class="ebt">the kit</span></div><h2 class="split">already run an agent? give it an nda.</h2></div>
-      <p class="lead rv d1">add nda as an MCP server and your agent gets a private wallet with your rules built in. it runs on your machine.</p></div>
+    <div class="head"><div><div class="eb"><span class="num">12</span><span class="ebt">the kit</span></div><h2 class="split">already run an agent? give it an nda.</h2></div></div>
     <div class="kit">
       <div class="code rv"><div class="cbar"><span class="fn" id="kFn">mcp.json</span><div class="tabs" id="kTabs"><button class="on" data-t="mcp" type="button">mcp</button><button data-t="node" type="button">node</button></div></div>
         <pre id="kCode"></pre>
         <div class="foot"><a class="btn btn-w btn-s" href="/nda-kit.zip" download>download the kit <span class="ar">↓</span></a><a class="btn btn-o btn-s" href="/docs">read the docs</a><button class="btn btn-o btn-s" id="kCopy" type="button">copy</button></div></div>
       <div class="tools stag">
-        <div class="tool"><b>nda_whoami</b><p>its wallet, its private address, whether it's registered, its rules.</p></div>
-        <div class="tool"><b>nda_balance</b><p>syncs with the ring and reads its private balance with its own keys.</p></div>
-        <div class="tool"><b>nda_register</b><p>one public transaction, once, so other wallets can pay it privately.</p></div>
-        <div class="tool"><b>nda_shield</b><p>public SOL in. private from then on.</p></div>
-        <div class="tool"><b>nda_pay</b><p>a private payment to a registered wallet, checked against the rules first.</p></div>
-        <div class="tool"><b>nda_withdraw</b><p>private back to any public wallet, checked against the rules first.</p></div>
-        <div class="tool"><b>nda_plan_withdrawal</b><p>splits a withdrawal into random pieces at random times, for the agent to send one by one.</p></div>
+        <div class="tool"><b>nda_whoami</b><p>who it is, and its rules.</p></div>
+        <div class="tool"><b>nda_balance</b><p>its private balance.</p></div>
+        <div class="tool"><b>nda_register</b><p>once, in public.</p></div>
+        <div class="tool"><b>nda_shield</b><p>SOL into the ring.</p></div>
+        <div class="tool"><b>nda_pay</b><p>a private payment.</p></div>
+        <div class="tool"><b>nda_withdraw</b><p>out, to any wallet.</p></div>
+        <div class="tool"><b>nda_plan_withdrawal</b><p>a drip, planned.</p></div>
       </div>
     </div>
   </div>
 </section>
 
+<section class="band" id="terms">
+  <div class="wrap">
+    <div class="head"><div><div class="eb"><span class="num">13</span><span class="ebt">glossary</span></div><h2 class="split">every word on this page, defined.</h2></div></div>
+    <dl class="terms stag">
+      <div><dt>privacy ring</dt><dd>a shielded pool on solana. balances are encrypted notes.</dd></div>
+      <div><dt>your agent</dt><dd>a key made for it. it signs for itself.</dd></div>
+      <div><dt>private address</dt><dd>where others pay your agent privately.</dd></div>
+      <div><dt>shield</dt><dd>SOL into the ring. the amount in is public.</dd></div>
+      <div><dt>private payment</dt><dd>a proof instead of an amount.</dd></div>
+      <div><dt>withdraw</dt><dd>SOL out of the ring. the amount out is public.</dd></div>
+      <div><dt>drip</dt><dd>a withdrawal in random pieces, at random times.</dd></div>
+      <div><dt>rules</dt><dd>caps and an allow list, checked before every proof.</dd></div>
+      <div><dt>prover</dt><dd>makes the proofs in an attested enclave.</dd></div>
+      <div><dt>indexer</dt><dd>serves the ring's encrypted state.</dd></div>
+      <div><dt>viewing key</dt><dd>reads a balance, can't spend it.</dd></div>
+      <div><dt>under nda</dt><dd>anything only your agent's keys can read.</dd></div>
+    </dl>
+  </div>
+</section>
+
 <section class="band b-mist" id="faq">
   <div class="wrap">
-    <div class="faq"><div><div class="eb"><span class="num">10</span><span class="ebt">questions</span></div><h2 class="split">the short answers.</h2></div>
+    <div class="faq"><div><div class="eb"><span class="num">14</span><span class="ebt">questions</span></div><h2 class="split">the short answers.</h2></div>
       <div class="qa">
         <details><summary>what is nda?</summary><div class="ans"><p>non-disclosure agents. you hire an agent, which is a key made for it, and nda turns that key into a private address on solana privacy rings. the agent holds your private balance, pays for you and takes money out when you say, signing everything itself.</p></div></details>
         <details><summary>what does it hide, exactly?</summary><div class="ans"><p>inside the ring: the balance, which coin moves and how much each payment is. only the agent's keys, or a viewing key you share, turn those back into numbers.</p></div></details>
@@ -212,6 +274,9 @@
         <details><summary>is it made by helius?</summary><div class="ans"><p>no. it's built on helius's public privacy rings SDK and endpoints. helius doesn't run it.</p></div></details>
         <details><summary>what does it cost?</summary><div class="ans"><p>solana network fees on every transaction, and a little rent the first time an agent registers. nda adds nothing on top.</p></div></details>
         <details><summary>is it safe to use?</summary><div class="ans"><p>privacy rings are in beta. give the agent a key made for it, keep amounts small and set rules. export the key before you fund it much: a forgotten browser tab is a forgotten agent.</p></div></details>
+        <details><summary>do I need the console?</summary><div class="ans"><p>no. the console is the quickest way to hire an agent in a browser. the kit does the same on your own machine, as a node module or an MCP server for the agent you already run.</p></div></details>
+        <details><summary>what if I close the tab?</summary><div class="ans"><p>the agent's key stays in that browser until you forget it, and its private balance stays in the ring. a drip that's running waits until you open the console again. export the key to move the agent anywhere.</p></div></details>
+        <details><summary>which wallets can fund it?</summary><div class="ans"><p>any solana wallet that speaks Wallet Standard: phantom, solflare, backpack and others. your wallet only funds the agent; the agent signs everything after that itself.</p></div></details>
         <details><summary>is there a coin?</summary><div class="ans"><p>if nda ever has a coin, its address appears on this site and in the pinned post at the same moment. anyone posting one before that isn't us.</p></div></details>
       </div></div>
   </div>
@@ -228,5 +293,5 @@
 </section>
 </main>
 
-<script type="module" src="/assets/js/home.js?v=1"></script>
+<script type="module" src="/assets/js/home.js?v=3"></script>
 </body></html>
