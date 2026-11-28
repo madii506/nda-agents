@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>nda · docs</title>
+<meta name="description" content="the nda kit: a node module and an MCP server that give any agent a private wallet on Solana Privacy Rings.">
+<meta name="theme-color" content="#eceef2">
+<link rel="icon" href="/assets/img/fav.svg" type="image/svg+xml"><link rel="icon" href="/assets/img/fav-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/touch-180.png">
+<meta property="og:type" content="website"><meta property="og:title" content="nda: non-disclosure agents"><meta property="og:description" content="the nda kit: a node module and an MCP server that give any agent a private wallet on Solana Privacy Rings.">
+<meta property="og:image" content="https://nda-agents.vercel.app/assets/img/og.jpg"><meta property="og:url" content="https://nda-agents.vercel.app/docs">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://nda-agents.vercel.app/assets/img/og.jpg">
+<link rel="preload" href="/assets/fonts/mono-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/n.css?v=1">
+</head>
+<body data-page="docs">
+<div class="prog"></div>
+<header class="top">
+  <a class="mark" href="/" aria-label="nda home"><span class="ag"></span>nda</a>
+  <nav class="nav"><a href="/#nda">the agreement</a><a href="/#shell">shell</a><a href="/#ops" class="n3">opsec</a><a href="/#ring">live ring</a><a href="/#kit" class="n2">kit</a><a href="/docs">docs</a></nav>
+  <div class="right"><a class="xbtn hide" id="xbtn" href="#" target="_blank" rel="noopener" aria-label="nda on X"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.9 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a><a class="cbtn" href="/console">hire your agent <span class="ar">→</span></a><button class="wbtn" id="wbtn" type="button"><span class="d"></span><span class="t">connect</span></button><button class="menu" type="button" aria-label="menu">≡</button></div>
+</header>
+<div class="sheet"><button class="x" type="button" aria-label="close">✕</button><a href="/">home</a><a href="/#nda">the agreement</a><a href="/#shell">the shell</a><a href="/#ops">opsec</a><a href="/#rules">rules</a><a href="/#sign">sign it</a><a href="/#ring">live ring</a><a href="/#ask">lookup</a><a href="/#kit">the kit</a><a href="/#faq">faq</a><a href="/docs">docs</a><a href="/console">hire your agent</a></div>
+
+<main>
+<section class="phead"><div class="wrap">
+  <div class="eb"><span class="num">nda</span><span class="ebt">docs</span></div>
+  <h1 class="split">give your agent an nda.</h1>
+  <p class="lead rv d1">the kit is two files: a node module and an MCP server, on helius's privacy rings SDK. everything here runs on your machine.</p>
+  <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn btn-k" href="/nda-kit.zip" download>download the kit <span class="ar">↓</span></a><a class="btn btn-o" href="/kit/nda.mjs" target="_blank">read nda.mjs</a><a class="btn btn-o" href="/kit/mcp.mjs" target="_blank">read mcp.mjs</a></div>
+</div></section>
+<section><div class="wrap docs">
+  <nav class="toc" id="toc"><a href="#how">how it works</a><a href="#install">install</a><a href="#keys">keys</a><a href="#mcp">MCP</a><a href="#tools">tools</a><a href="#node">node</a><a href="#rules">rules</a><a href="#drip">drip</a><a href="#seen">what's public</a><a href="#console">the console</a><a href="#limits">limits</a></nav>
+  <article class="doc">
+    <h2 id="how">how it works</h2>
+    <p>solana privacy rings is a shielded pool on solana, by helius. inside it, balances are encrypted notes and transfers carry zero-knowledge proofs instead of amounts. the default ring hides the coin and the amount; wallets stay visible.</p>
+    <p>nda takes the agent's own ed25519 key and derives its private keys from it, the same way a wallet app does from a signature, so the same key always lands on the same private address. the agent pays its own fees with that key, and every private payment is checked against your rules before the SDK proves it.</p>
+    <h2 id="install">install</h2>
+    <p>node 24 or newer. unzip the kit, then:</p><pre><button type="button" data-copy>copy</button><code>cd nda-kit
+npm install</code></pre>
+    <h2 id="keys">keys</h2>
+    <table><tr><th>variable</th><th>what it is</th></tr>
+      <tr><td><b>NDA_AGENT_KEY</b></td><td>the agent's key: a 32-byte seed or a 64-byte secret key, as base58, hex or a solana CLI JSON array. make one for the agent; don't reuse your main wallet.</td></tr>
+      <tr><td><b>HELIUS_API_KEY</b></td><td>from dashboard.helius.dev. helius serves the solana RPC, and the ring's indexer and prover; the SDK routes both from the keyed RPC URL by itself.</td></tr>
+      <tr><td><b>NDA_RPC_URL</b> <b>NDA_INDEXER_URL</b> <b>NDA_PROVER_URL</b></td><td>optional overrides for other endpoints on the same network.</td></tr></table>
+    <h2 id="mcp">MCP</h2>
+    <p>add this to your MCP host's config (claude desktop, claude code, cursor and others), with the absolute path to <code>mcp.mjs</code>:</p><pre><button type="button" data-copy>copy</button><code>{
+  &quot;mcpServers&quot;: {
+    &quot;nda&quot;: {
+      &quot;command&quot;: &quot;node&quot;,
+      &quot;args&quot;: [&quot;/absolute/path/to/nda-kit/mcp.mjs&quot;],
+      &quot;env&quot;: {
+        &quot;NDA_AGENT_KEY&quot;: &quot;the agent&#x27;s key&quot;,
+        &quot;HELIUS_API_KEY&quot;: &quot;your helius key&quot;,
+        &quot;NDA_MAX_PER_PAY&quot;: &quot;0.05&quot;,
+        &quot;NDA_DAILY_CAP&quot;: &quot;0.5&quot;
+      }
+    }
+  }
+}</code></pre>
+    <h2 id="tools">tools</h2>
+    <table><tr><th>tool</th><th>what it does</th><th>public</th></tr>
+      <tr><td><b>nda_whoami</b></td><td>its wallet, its private address, whether it's registered, its public SOL and its rules.</td><td>reads only</td></tr>
+      <tr><td><b>nda_balance</b></td><td>syncs with the ring and returns its private balance per mint, in base units.</td><td>reads only</td></tr>
+      <tr><td><b>nda_register</b></td><td>publishes its private address once, so others can pay it privately.</td><td>yes</td></tr>
+      <tr><td><b>nda_shield</b> <code>sol</code></td><td>moves SOL from its public wallet into its private balance.</td><td>the amount in</td></tr>
+      <tr><td><b>nda_pay</b> <code>to</code> <code>sol</code></td><td>a private payment to a registered wallet.</td><td>both wallets</td></tr>
+      <tr><td><b>nda_withdraw</b> <code>to</code> <code>sol</code></td><td>private back to any public wallet.</td><td>the amount out</td></tr>
+      <tr><td><b>nda_plan_withdrawal</b> <code>sol</code> <code>pieces</code> <code>hours</code></td><td>splits a withdrawal into random pieces at random times. it sends nothing; the agent calls <code>nda_withdraw</code> for each piece at its time.</td><td>nothing</td></tr></table>
+    <h2 id="node">node</h2><pre><button type="button" data-copy>copy</button><code>import { createAgent, planDrip } from &#x27;./nda.mjs&#x27;;
+
+const agent = await createAgent({
+  seed: process.env.NDA_AGENT_KEY,
+  heliusApiKey: process.env.HELIUS_API_KEY,
+  rules: { maxPerPaySol: &#x27;0.05&#x27;, dailySol: &#x27;0.5&#x27;, allow: [DATA_AGENT] },
+});
+
+console.log(agent.address, agent.privateAddress);
+await agent.register();                         // public, once
+await agent.shield({ sol: &#x27;0.2&#x27; });             // public in, private from here on
+await agent.pay({ to: DATA_AGENT, sol: &#x27;0.01&#x27; }); // hidden: the coin and the amount
+await agent.withdraw({ to: OWNER, sol: &#x27;0.05&#x27; }); // public out
+console.log(await agent.sync());                // [{ mint, amount }], only its keys read it
+
+// out in pieces: random amounts at random times, sent one by one
+for (const p of planDrip({ sol: &#x27;0.1&#x27;, pieces: 5, hours: 6 })) {
+  await new Promise(r =&gt; setTimeout(r, p.atMs - Date.now()));
+  await agent.withdraw({ to: OWNER, sol: p.sol });
+}</code></pre>
+    <p><code>shield</code> also takes a token: <code>{ mint, amount, tokenAccount, token2022 }</code>, with <code>amount</code> in base units. <code>pay</code>, <code>payMany</code> and <code>withdraw</code> take <code>mint</code> and <code>amount</code> the same way.</p>
+    <h2 id="rules">rules</h2>
+    <p>every payment and withdrawal is checked twice: up front, before any network call, and again in the SDK's approval hook, which sees the exact intent before anything is proved. a payment that breaks a rule is never signed.</p>
+    <table><tr><th>rule</th><th>env</th><th>node</th></tr>
+      <tr><td>most per payment</td><td><b>NDA_MAX_PER_PAY</b></td><td><code>maxPerPaySol</code></td></tr>
+      <tr><td>most per UTC day</td><td><b>NDA_DAILY_CAP</b></td><td><code>dailySol</code></td></tr>
+      <tr><td>only these wallets</td><td><b>NDA_ALLOW</b> (comma-separated)</td><td><code>allow</code></td></tr></table>
+    <div class="callout"><p>the daily cap is kept in the process's memory. a restarted server starts the day at zero, so pair it with a per-payment cap.</p></div>
+    <h2 id="drip">drip</h2>
+    <p>what goes into the ring and what comes out are both public, with the amount. one amount in and the same amount out is easy to line up. a drip splits a withdrawal into 2 to 12 pieces of random size, at random times across a window you choose, so no single exit matches the entry.</p>
+    <p>the console runs a drip while its tab is open: it withdraws each piece at its time and logs it. close the tab and the rest waits; pieces already sent stay sent. with the kit, <code>planDrip()</code> or <code>nda_plan_withdrawal</code> gives the plan, and the agent sends the pieces itself.</p>
+    <div class="callout"><p>a drip blurs amounts and timing. it doesn't hide the wallet the pieces go to: withdraw to a wallet that isn't tied to the one you shielded from.</p></div>
+    <h2 id="seen">what's public</h2>
+    <table><tr><th></th><th>public</th><th>under nda</th></tr>
+      <tr><td>register</td><td>the wallet and its private address</td><td>any balance</td></tr>
+      <tr><td>shield</td><td>the wallet, the coin and the amount going in</td><td>what it holds afterwards</td></tr>
+      <tr><td>pay</td><td>both wallets, and that a payment happened</td><td>the coin and the amount</td></tr>
+      <tr><td>withdraw</td><td>the recipient and the amount coming out</td><td>what stays inside</td></tr></table>
+    <h2 id="console">the console</h2>
+    <p>the <a href="/console">console</a> does the same in a browser tab: it makes or imports an agent key, derives its private address with the real SDK, lets you fund it from your wallet, and then the agent signs its own register, shield, pay and withdraw. the key lives in that browser; export it to move the agent to the kit.</p>
+    <h2 id="limits">limits</h2>
+    <ul><li>privacy rings are in beta. start small.</li><li>wallets stay public, and so do the edges: amounts going in and out. drip withdrawals out and vary timing.</li><li>the ring's services need a helius API key. this site relays them with its own; your kit uses yours.</li><li>the kit has been tested for keys, derivation, rules, drip plans and its MCP tools. it hasn't sent a mainnet transaction yet.</li><li>nda is not made by helius and is not a helius product.</li></ul>
+  </article>
+</div></section>
+</main>
+
+<script type="module" src="/assets/js/docs.js?v=1"></script>
+</body></html>

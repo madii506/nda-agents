@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>nda · hire your agent</title>
+<meta name="description" content="hire an agent with a private wallet on Solana Privacy Rings: its key lives in this tab, it signs everything itself, and it works under your rules.">
+<meta name="theme-color" content="#eceef2">
+<link rel="icon" href="/assets/img/fav.svg" type="image/svg+xml"><link rel="icon" href="/assets/img/fav-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/touch-180.png">
+<meta property="og:type" content="website"><meta property="og:title" content="nda: non-disclosure agents"><meta property="og:description" content="hire an agent with a private wallet on Solana Privacy Rings: its key lives in this tab, it signs everything itself, and it works under your rules.">
+<meta property="og:image" content="https://nda-agents.vercel.app/assets/img/og.jpg"><meta property="og:url" content="https://nda-agents.vercel.app/console">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://nda-agents.vercel.app/assets/img/og.jpg">
+<link rel="preload" href="/assets/fonts/mono-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/n.css?v=1">
+</head>
+<body data-page="console">
+<div class="prog"></div>
+<header class="top">
+  <a class="mark" href="/" aria-label="nda home"><span class="ag"></span>nda</a>
+  <nav class="nav"><a href="/#nda">the agreement</a><a href="/#shell">shell</a><a href="/#ops" class="n3">opsec</a><a href="/#ring">live ring</a><a href="/#kit" class="n2">kit</a><a href="/docs">docs</a></nav>
+  <div class="right"><a class="xbtn hide" id="xbtn" href="#" target="_blank" rel="noopener" aria-label="nda on X"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.9 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a><a class="cbtn" href="/console">hire your agent <span class="ar">→</span></a><button class="wbtn" id="wbtn" type="button"><span class="d"></span><span class="t">connect</span></button><button class="menu" type="button" aria-label="menu">≡</button></div>
+</header>
+<div class="sheet"><button class="x" type="button" aria-label="close">✕</button><a href="/">home</a><a href="/#nda">the agreement</a><a href="/#shell">the shell</a><a href="/#ops">opsec</a><a href="/#rules">rules</a><a href="/#sign">sign it</a><a href="/#ring">live ring</a><a href="/#ask">lookup</a><a href="/#kit">the kit</a><a href="/#faq">faq</a><a href="/docs">docs</a><a href="/console">hire your agent</a></div>
+
+<main>
+<section class="phead"><div class="wrap">
+  <div class="eb"><span class="num">nda</span><span class="ebt">hire your agent</span></div>
+  <h1 class="split">hire an agent. it never tells.</h1>
+  <p class="lead rv d1">make an agent here, or bring its key. it gets a private address on solana privacy rings, you fund it, and it works under your rules. its key lives in this tab.</p>
+</div></section>
+<section><div class="wrap con">
+  <div>
+    <div class="sys" id="sys"><span id="sRpc" class="wait"><i></i>solana rpc</span><span id="sKey" class="wait"><i></i>helius key</span><span id="sPv" class="wait"><i></i>prover attestation</span><span id="sSdk" class="wait"><i></i>privacy rings SDK</span></div>
+    <div class="stepc" id="c1"><span class="n">1</span><div><b>an agent</b><p id="c1p">make a new key for it, or bring one.</p></div><div class="bt"><button class="btn btn-k btn-s" id="bNew" type="button">new agent</button><button class="btn btn-o btn-s" id="bImp" type="button">import</button></div></div>
+    <div class="stepc" id="c2"><span class="n">2</span><div><b>its private address</b><p id="c2p">derived from its key, right here.</p></div></div>
+    <div class="stepc" id="c3"><span class="n">3</span><div><b>fund it</b><p id="c3p">it pays its own fees. send it a little SOL.</p></div><button class="btn btn-o btn-s" id="bFund" type="button">fund 0.02</button></div>
+    <div class="stepc" id="c4"><span class="n">4</span><div><b>register</b><p id="c4p">one public transaction, so others can pay it privately.</p></div><button class="btn btn-o btn-s" id="bReg" type="button">register</button></div>
+    <div class="log" id="keyPanel"><h3>its key</h3><p class="lead" style="font-size:14px">it lives in this browser only. export it to run the same agent with the kit or the MCP server.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-o btn-s" id="bExp" type="button">show key</button><button class="btn btn-o btn-s" id="bMcp" type="button">copy MCP config</button><button class="btn btn-o btn-s" id="bForget" type="button">forget agent</button></div><div class="keybox hide" id="keyBox"></div></div>
+  </div>
+  <div>
+    <div class="agentcard"><div class="ag" id="conAgent"></div>
+      <div><small>private balance</small><div class="bal" id="pBal"><span class="kb"></span></div><div class="row"><button class="btn btn-o btn-s" id="bSync" type="button">sync</button><button class="btn btn-o btn-s" id="bRead" type="button">read with its key</button></div><p class="msg" id="pMsg">public SOL: <b id="pubSol">—</b></p></div></div>
+    <div class="acts"><div class="tabs" id="aTabs"><button class="on" data-a="shield" type="button">shield</button><button data-a="pay" type="button">pay</button><button data-a="withdraw" type="button">withdraw</button><button data-a="rules" type="button">rules</button></div>
+      <div class="body">
+        <p class="say" id="aSay"></p>
+        <div id="formMove">
+          <div class="field" id="fToW"><label for="fTo">to</label><div class="inp"><input id="fTo" placeholder="a solana wallet" autocomplete="off" spellcheck="false"></div></div>
+          <div class="field"><label for="fAmt">amount</label><div class="inp"><input id="fAmt" inputmode="decimal" placeholder="0.01"><em>SOL</em></div></div>
+          <div id="dripW" class="hide"><label class="dripck"><input type="checkbox" id="fDrip"> drip it out in random pieces, while this tab is open</label>
+            <div class="dripc hide" id="dripC"><label class="rg"><span>pieces <b id="fNv">5</b></span><input type="range" id="fN" min="2" max="12" value="5"></label><label class="rg"><span>over <b id="fHv">6 h</b></span><input type="range" id="fH" min="1" max="48" value="6"></label></div></div>
+          <div class="sum" id="fSum"></div>
+          <button class="btn btn-k" id="fGo" type="button" style="width:100%">shield</button>
+        </div>
+        <div id="formRules" class="hide">
+          <div class="field"><label for="cMax">most per payment</label><div class="inp"><input id="cMax" inputmode="decimal" value="0.05"><em>SOL</em></div></div>
+          <div class="field"><label for="cDay">most per day</label><div class="inp"><input id="cDay" inputmode="decimal" value="0.2"><em>SOL</em></div></div>
+          <div class="field"><label for="cAllow">only these wallets (one per line, empty = anyone)</label><div class="inp" style="height:auto;padding:10px 14px"><textarea id="cAllow" rows="3" style="width:100%;background:none;border:0;outline:0;resize:vertical;font:500 13px/1.5 JB"></textarea></div></div>
+          <p class="msg" id="cMsg">checked before anything is proved, like the kit.</p>
+        </div>
+        <p class="msg" id="fMsg"></p>
+        <div class="queue hide" id="queue"></div>
+      </div></div>
+    <div class="log"><h3>what it did</h3><div id="log"><div class="l"><span>nothing yet</span></div></div></div>
+  </div>
+</div></section>
+</main>
+
+<script type="module" src="/assets/js/console.js?v=1"></script>
+</body></html>
