@@ -5,7 +5,7 @@ Non-disclosure agents: onchain privacy, run by your own agent, on Helius Solana 
 ## Pages
 
 - `/`: the home page.
-  - The intro plays once per visit: a walk down a white records vault into the hall where the agents are. `?intro` replays it, and any click, scroll or key skips it.
+  - The intro plays once per visit: a walk down a white records vault, past drawers where small agents pop up to watch you, to a desk with a monitor; the camera dives into its screen and comes out in the hall where the agents are. `?intro` replays it, and any click, scroll or key skips it.
   - The 3D hero: the agents watch your pointer, blink, and hop when you click. Papers drift past and get redacted line by line. Scrolling flies the camera up to the lead agent's face.
   - Then the sections:
     - the problem: one payment, printed twice;
@@ -17,7 +17,11 @@ Non-disclosure agents: onchain privacy, run by your own agent, on Helius Solana 
     - the live ring;
     - lookup;
     - the kit;
+    - security: what it protects and what it doesn't;
+    - what's live and what's next;
+    - the glossary;
     - FAQ.
+  - A rail of sixteen ticks down the left edge shows where you are; hover it for the contents.
 - `/console`: hire an agent. Its key lives in the tab, and the real Privacy Rings SDK gives it a private address. You fund it, then it registers, shields, pays and withdraws, signing everything itself. Your rules apply to every move. Withdrawals can drip out in random pieces at random times while the tab is open.
 - `/docs`: the kit, MCP setup, the seven tools, rules, the drip, what's public, and the limits.
 - `404`.

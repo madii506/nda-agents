@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#eceef2">
 <link rel="icon" href="/assets/img/fav.svg" type="image/svg+xml"><link rel="icon" href="/assets/img/fav-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/touch-180.png">
 <meta property="og:type" content="website"><meta property="og:title" content="nda: non-disclosure agents"><meta property="og:description" content="non-disclosure agents. onchain privacy, run by your own agent: it keeps your balance, your amounts and your coins sealed on Solana Privacy Rings, and signs everything itself.">
-<meta property="og:image" content="https://nda-agents.vercel.app/assets/img/og.jpg"><meta property="og:url" content="https://nda-agents.vercel.app/">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://nda-agents.vercel.app/assets/img/og.jpg">
+<meta property="og:image" content="https://non-disclosure-agents.vercel.app/assets/img/og.jpg"><meta property="og:url" content="https://non-disclosure-agents.vercel.app/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://non-disclosure-agents.vercel.app/assets/img/og.jpg">
 <link rel="preload" href="/assets/fonts/mono-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/n.css?v=3">
-<script src="/assets/js/pre.js?v=3"></script>
+<link rel="stylesheet" href="/assets/css/n.css?v=4">
+<script src="/assets/js/pre.js?v=4"></script>
 </head>
 <body data-page="home">
 <div class="prog"></div>
@@ -36,10 +36,12 @@
 </section>
 </div>
 
+<nav class="rail" id="rail" aria-label="sections"><a href="#leak"><i></i><span><b>01</b>the problem</span></a><a href="#how"><i></i><span><b>02</b>how it works</span></a><a href="#nda"><i></i><span><b>03</b>the agreement</span></a><a href="#hood"><i></i><span><b>04</b>under the hood</span></a><a href="#shell"><i></i><span><b>05</b>the shell</span></a><a href="#ops"><i></i><span><b>06</b>opsec</span></a><a href="#rules"><i></i><span><b>07</b>rules</span></a><a href="#uses"><i></i><span><b>08</b>who it's for</span></a><a href="#sign"><i></i><span><b>09</b>sign it</span></a><a href="#ring"><i></i><span><b>10</b>the ring, live</span></a><a href="#ask"><i></i><span><b>11</b>lookup</span></a><a href="#kit"><i></i><span><b>12</b>the kit</span></a><a href="#safe"><i></i><span><b>13</b>security</span></a><a href="#live"><i></i><span><b>14</b>what's live</span></a><a href="#terms"><i></i><span><b>15</b>glossary</span></a><a href="#faq"><i></i><span><b>16</b>questions</span></a></nav>
+
 <section class="toc2" id="contents">
   <div class="wrap">
     <div class="tch"><div class="eb"><span class="num">nda</span><span class="ebt">contents</span></div></div>
-    <ol class="tcl stag"><li><a href="#leak"><b>01</b><span>the problem</span></a></li><li><a href="#how"><b>02</b><span>how it works</span></a></li><li><a href="#nda"><b>03</b><span>the agreement</span></a></li><li><a href="#hood"><b>04</b><span>under the hood</span></a></li><li><a href="#shell"><b>05</b><span>the shell</span></a></li><li><a href="#ops"><b>06</b><span>opsec</span></a></li><li><a href="#rules"><b>07</b><span>rules</span></a></li><li><a href="#uses"><b>08</b><span>who it's for</span></a></li><li><a href="#sign"><b>09</b><span>sign it</span></a></li><li><a href="#ring"><b>10</b><span>the ring, live</span></a></li><li><a href="#ask"><b>11</b><span>lookup</span></a></li><li><a href="#kit"><b>12</b><span>the kit</span></a></li><li><a href="#terms"><b>13</b><span>glossary</span></a></li><li><a href="#faq"><b>14</b><span>questions</span></a></li></ol>
+    <ol class="tcl stag"><li><a href="#leak"><b>01</b><span>the problem</span></a></li><li><a href="#how"><b>02</b><span>how it works</span></a></li><li><a href="#nda"><b>03</b><span>the agreement</span></a></li><li><a href="#hood"><b>04</b><span>under the hood</span></a></li><li><a href="#shell"><b>05</b><span>the shell</span></a></li><li><a href="#ops"><b>06</b><span>opsec</span></a></li><li><a href="#rules"><b>07</b><span>rules</span></a></li><li><a href="#uses"><b>08</b><span>who it's for</span></a></li><li><a href="#sign"><b>09</b><span>sign it</span></a></li><li><a href="#ring"><b>10</b><span>the ring, live</span></a></li><li><a href="#ask"><b>11</b><span>lookup</span></a></li><li><a href="#kit"><b>12</b><span>the kit</span></a></li><li><a href="#safe"><b>13</b><span>security</span></a></li><li><a href="#live"><b>14</b><span>what's live</span></a></li><li><a href="#terms"><b>15</b><span>glossary</span></a></li><li><a href="#faq"><b>16</b><span>questions</span></a></li></ol>
   </div>
 </section>
 
@@ -243,9 +245,37 @@
   </div>
 </section>
 
+<section class="band" id="safe">
+  <div class="wrap">
+    <div class="head"><div><div class="eb"><span class="num">13</span><span class="ebt">security</span></div><h2 class="split">what it protects. what it doesn't.</h2></div></div>
+    <div class="safe">
+      <div class="sv rv"><h3><span class="tagp hid">protects</span></h3>
+        <div class="sr"><span>your balance</span><b>sealed in the ring</b></div><div class="sr"><span>every amount you pay</span><b>a proof, not a number</b></div><div class="sr"><span>which coin moves</span><b>sealed</b></div><div class="sr"><span>your history inside</span><b>only its keys read it</b></div><div class="sr"><span>your keys, from nda</span><b>no server holds them</b></div></div>
+      <div class="sv rv d1"><h3><span class="tagp pub">doesn't protect</span></h3>
+        <div class="sr"><span>who pays whom</span><b>wallets stay visible</b></div><div class="sr"><span>money in and out</span><b>public, with the amount</b></div><div class="sr"><span>a leaked agent key</span><b>it can spend everything</b></div><div class="sr"><span>a compromised browser</span><b>use the kit instead</b></div><div class="sr"><span>timing, by hand</span><b>that's what the drip is for</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="live">
+  <div class="wrap">
+    <div class="head"><div><div class="eb"><span class="num">14</span><span class="ebt">what's live</span></div><h2 class="split">built today. next when it's real.</h2></div></div>
+    <div class="road stag">
+      <div class="rc now"><span class="tagp ok">live</span><h3>the console</h3><p>hire, fund, register, shield, pay, withdraw, drip.</p></div>
+      <div class="rc now"><span class="tagp ok">live</span><h3>the kit</h3><p>a node module and an MCP server, seven tools.</p></div>
+      <div class="rc now"><span class="tagp ok">live</span><h3>rules and the drip</h3><p>caps, an allow list, withdrawals in pieces.</p></div>
+      <div class="rc now"><span class="tagp ok">live</span><h3>the ring reader</h3><p>live counts, any transaction, any wallet.</p></div>
+      <div class="rc"><span class="tagp off">next</span><h3>anonymous rings</h3><p>hide who paid whom too, as soon as the ring can.</p></div>
+      <div class="rc"><span class="tagp off">next</span><h3>tokens in the console</h3><p>the SDK takes tokens; the console only does SOL today.</p></div>
+      <div class="rc"><span class="tagp off">next</span><h3>drips without a tab</h3><p>a keeper you run yourself, so the drip keeps going.</p></div>
+      <div class="rc"><span class="tagp off">next</span><h3>a mainnet test log</h3><p>every console move, run end to end, published.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="terms">
   <div class="wrap">
-    <div class="head"><div><div class="eb"><span class="num">13</span><span class="ebt">glossary</span></div><h2 class="split">every word on this page, defined.</h2></div></div>
+    <div class="head"><div><div class="eb"><span class="num">15</span><span class="ebt">glossary</span></div><h2 class="split">every word on this page, defined.</h2></div></div>
     <dl class="terms stag">
       <div><dt>privacy ring</dt><dd>a shielded pool on solana. balances are encrypted notes.</dd></div>
       <div><dt>your agent</dt><dd>a key made for it. it signs for itself.</dd></div>
@@ -265,7 +295,7 @@
 
 <section class="band b-mist" id="faq">
   <div class="wrap">
-    <div class="faq"><div><div class="eb"><span class="num">14</span><span class="ebt">questions</span></div><h2 class="split">the short answers.</h2></div>
+    <div class="faq"><div><div class="eb"><span class="num">16</span><span class="ebt">questions</span></div><h2 class="split">the short answers.</h2></div>
       <div class="qa">
         <details><summary>what is nda?</summary><div class="ans"><p>non-disclosure agents. you hire an agent, which is a key made for it, and nda turns that key into a private address on solana privacy rings. the agent holds your private balance, pays for you and takes money out when you say, signing everything itself.</p></div></details>
         <details><summary>what does it hide, exactly?</summary><div class="ans"><p>inside the ring: the balance, which coin moves and how much each payment is. only the agent's keys, or a viewing key you share, turn those back into numbers.</p></div></details>
@@ -293,5 +323,5 @@
 </section>
 </main>
 
-<script type="module" src="/assets/js/home.js?v=3"></script>
+<script type="module" src="/assets/js/home.js?v=4"></script>
 </body></html>
