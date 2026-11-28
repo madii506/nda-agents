@@ -1,0 +1,2 @@
+// runs before the page paints: decides whether the intro plays, so the page never flashes before it. if the page's script never arrives, the cover lifts on its own.
+(function () { try { var d = document.documentElement; if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; if (/[?&]intro\b/.test(location.search) || (!sessionStorage.getItem('nda:intro') && !location.hash && !/[?&]addr=/.test(location.search))) { d.classList.add('intro'); setTimeout(function () { if (!d.classList.contains('il-on')) d.classList.remove('intro'); }, 4000); } } catch (e) { } })();
